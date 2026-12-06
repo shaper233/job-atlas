@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岗位图谱 · 岗位需求分析与检测系统</title>
+<meta name="description" content="按方向归类岗位、统计职位要求出现频率，并支持从方向一路下钻到岗位原文。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5cff'/%3E%3Cpath d='M8 23V12m5 11V7m5 16v-9m5 9V11' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- ?v= 是资源版本号：每次改动前端文件就把它 +1，否则浏览器会拿旧缓存继续跑 -->
+<link rel="stylesheet" href="assets/css/tokens.css?v=11">
+<link rel="stylesheet" href="assets/css/app.css?v=11">
+<link rel="stylesheet" href="assets/css/charts.css?v=11">
+<link rel="stylesheet" href="assets/css/anno.css?v=11">
+</head>
+<body>
+
+<!-- 登录页 -->
+<div id="login"></div>
+
+<!-- 应用外壳 -->
+<div id="app" class="hidden"></div>
+
+<div class="toasts" id="toasts"></div>
+
+<noscript><div style="padding:40px;font-family:sans-serif">这个页面需要 JavaScript 才能运行。</div></noscript>
+
+<!-- 数据（构建产物，直接内联，file:// 下无需请求） -->
+<script src="assets/js/data/dictionary.js?v=11"></script>
+<script src="assets/js/data/job-data.js?v=11"></script>
+<script src="assets/js/data/ai-suggestions.js?v=11"></script>
+
+<!-- 内核 -->
+<script src="assets/js/core.js?v=11"></script>
+<script src="assets/js/engine.js?v=11"></script>
+<script src="assets/js/charts.js?v=11"></script>
+
+<!-- 视图 -->
+<script src="assets/js/views/parts.js?v=11"></script>
+<script src="assets/js/views/login.js?v=11"></script>
+<script src="assets/js/views/dashboard.js?v=11"></script>
+<script src="assets/js/views/distribution.js?v=11"></script>
+<script src="assets/js/views/capability.js?v=11"></script>
+<script src="assets/js/views/portrait.js?v=11"></script>
+<script src="assets/js/views/compare.js?v=11"></script>
+<script src="assets/js/views/drawer.js?v=11"></script>
+<script src="assets/js/views/data.js?v=11"></script>
+<script src="assets/js/views/quality.js?v=11"></script>
+<script src="assets/js/views/dict.js?v=11"></script>
+<script src="assets/js/views/me.js?v=11"></script>
+<script src="assets/js/views/debug.js?v=11"></script>
+
+<!-- 启动 -->
+<script src="assets/js/app.js?v=11"></script>
+<!-- 这个模块放最后：它的 DOMContentLoaded 回调要排在 App.boot() + 首屏 render() 之后 -->
+<script src="assets/js/anno.js?v=11"></script>
+</body>
+</html>

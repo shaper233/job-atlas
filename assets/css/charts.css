@@ -1,0 +1,84 @@
+/* ===== 堆叠条（多公司） ===== */
+.stack-row { display: grid; grid-template-columns: 150px 1fr 150px; gap: 12px; align-items: center; padding: 8px; border-radius: 9px; transition: background var(--fast); }
+.stack-row.clickable { cursor: pointer; }
+.stack-row.clickable:hover { background: #f7f9ff; }
+.stack-track { height: 16px; background: #f1f3f7; border-radius: 6px; overflow: hidden; display: flex; }
+.stack-seg { height: 100%; display: grid; place-items: center; font-size: 10px; color: #fff; font-weight: 700; transition: width 460ms var(--ease); min-width: 0; overflow: hidden; white-space: nowrap; }
+.stack-seg.demo { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.34) 0 4px, transparent 4px 8px); }
+.stack-meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 8px; align-items: baseline; justify-content: flex-end; }
+.stack-meta b { color: var(--ink); font-size: 13px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+.legend i.demo { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.6) 0 3px, transparent 3px 6px); }
+
+/* ===== 分化条（lift / 公司差异） ===== */
+.dv-row { display: grid; grid-template-columns: 152px 1fr 108px; gap: 10px; align-items: center; padding: 5px 4px; border-radius: 8px; }
+.dv-row:hover { background: #fafbff; }
+.dv-track { position: relative; height: 18px; background: #f6f7fa; border-radius: 5px; }
+.dv-track:before { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #dde2ea; }
+.dv-fill { position: absolute; top: 3px; height: 12px; border-radius: 3px; transition: width 420ms var(--ease), left 420ms var(--ease); }
+.dv-fill.pos { left: 50%; background: var(--blue); }
+.dv-fill.neg { background: #cbd5e1; }
+.dv-val { font-size: 11.5px; text-align: right; color: var(--muted); }
+.dv-val b { font-size: 12px; }
+.dv-val.pos b { color: var(--blue-ink); }
+.dv-val.neg b { color: #64748b; }
+.dv-scale { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted-2); margin: 4px 108px 0 162px; }
+
+/* ===== 雷达 ===== */
+.radar-wrap { display: grid; place-items: center; padding: 6px 0 2px; }
+.radar-legend { display: flex; gap: 16px; justify-content: center; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.radar-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+
+/* ===== 迷你走势 / 分布 ===== */
+.spark { display: flex; align-items: flex-end; gap: 3px; height: 34px; }
+.spark i { flex: 1; background: #dbe3ff; border-radius: 2px 2px 0 0; display: block; transition: height 400ms var(--ease); }
+.spark i.hot { background: var(--blue); }
+
+/* ===== 环形 ===== */
+.ring { position: relative; width: 96px; height: 96px; }
+.ring svg { transform: rotate(-90deg); }
+.ring .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.ring .center b { font-size: 19px; letter-spacing: -.5px; display: block; line-height: 1.1; }
+.ring .center span { font-size: 10px; color: var(--muted); }
+
+/* ===== 覆盖率条 ===== */
+.cov { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+.cov .track { flex: 1; height: 6px; border-radius: 4px; background: #eef1f6; overflow: hidden; }
+.cov .fill { height: 100%; background: linear-gradient(90deg, #2f5cff, #7c3aed); border-radius: 4px; transition: width 500ms var(--ease); }
+
+/* ===== 双列对比 ===== */
+.diff-cols { display: grid; grid-template-columns: 1fr 84px 1fr; gap: 10px; align-items: center; }
+.diff-side { display: flex; flex-direction: column; gap: 4px; }
+.diff-mid { text-align: center; font-size: 11px; color: var(--muted); }
+.diff-bar { height: 22px; border-radius: 5px; display: flex; align-items: center; padding: 0 8px; font-size: 11px; color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; transition: width 400ms var(--ease); }
+.diff-bar.left { margin-left: auto; justify-content: flex-end; }
+.diff-bar.light { background: #eef2ff; color: #2b3f8f; }
+.diff-bar.light2 { background: #f5f3ff; color: #5b21b6; }
+
+/* ============================================================
+   皮肤层（与 app.css 末尾同款）：直角、细线、单一点缀色
+   ============================================================ */
+.stack-row { border-radius: 0; }
+.stack-row.clickable:hover { background: #faf7f1; }
+.stack-track { background: var(--line-2); border-radius: 0; height: 14px; }
+.stack-seg { border-radius: 0; font-size: 9.5px; letter-spacing: .04em; font-weight: 600; }
+.legend i { border-radius: 0; width: 10px; height: 10px; }
+.dv-row { border-radius: 0; }
+.dv-row:hover { background: #faf7f1; }
+.dv-track { background: var(--line-2); border-radius: 0; }
+.dv-track:before { background: var(--muted-2); width: 1px; }
+.dv-fill { border-radius: 0; }
+.dv-fill.pos { background: var(--accent); }
+.dv-fill.neg { background: #cfc6b6; }
+.dv-val.pos b { color: var(--accent-ink); }
+.dv-val.neg b { color: var(--muted); }
+.radar-legend i { border-radius: 0; }
+.spark i { background: #e6ddcd; border-radius: 0; }
+.spark i.hot { background: var(--accent); }
+.ring .center b { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+.cov .track { border-radius: 0; background: var(--line-2); }
+.cov .fill { background: var(--accent); border-radius: 0; }
+.diff-bar { border-radius: 0; font-weight: 600; }
+.diff-bar.light { background: #f1ebe0; color: var(--ink-2); }
+.diff-bar.light2 { background: #ece5d8; color: var(--ink-2); }

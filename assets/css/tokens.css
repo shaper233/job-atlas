@@ -1,0 +1,74 @@
+/* ===== 设计变量 =====
+   2026-12-06 整站换风：参考爱马仕官网的「编辑式」气质 —— 暖白纸面、墨黑字、
+   一个赭橙点缀、衬线大标题、几乎全直角、不用阴影和渐变。
+   原则：颜色只承担「强调」和「区分系列」两件事，其余全部靠字号/字重/留白分层。 */
+:root {
+  /* 墨与纸。--ink 是主字色，--paper 是纸面，--card 是卡面（比纸更白一点点） */
+  --ink: #1f1d1a;
+  --ink-2: #3a352e;
+  --muted: #6f6659;
+  --muted-2: #9c9284;
+  --line: #e2dbcf;
+  --line-2: #efe9de;
+  --bg: #f8f5ef;
+  --card: #fffdfa;
+
+  /* 点缀色只有一个：赭橙。其余「功能色」压到最低饱和度，只做小面积提示 */
+  --accent: #b8531a;
+  --accent-ink: #8c3f16;
+  --accent-bg: #fbf0e7;
+
+  --blue: var(--accent);          /* 旧变量名保留：全站按钮/链接都吃这一支 */
+  --blue-ink: var(--accent-ink);
+  --blue-bg: var(--accent-bg);
+  --violet: #6b5a66;
+  --violet-bg: #f6f2f3;
+  --teal: #3d5a5f;
+  --teal-bg: #f0f4f4;
+  --orange: #b8531a;
+  --orange-bg: #fbf0e7;
+  --green: #4e6b4a;
+  --green-bg: #f1f4ef;
+  --red: #a33a2b;
+  --red-bg: #fbf1ef;
+
+  /* 直角为主：爱马仕的卡片、按钮、输入框几乎不倒圆角 */
+  --r-sm: 2px;
+  --r-md: 2px;
+  --r-lg: 3px;
+  --r-xl: 3px;
+
+  /* 去掉投影：纸面上不要浮起来的塑料感，靠 1px 细线分层 */
+  --sh-1: none;
+  --sh-2: 0 6px 20px rgba(31, 29, 26, .07);
+  --sh-3: 0 14px 40px rgba(31, 29, 26, .12);
+  --sh-blue: none;
+
+  --ease: cubic-bezier(.2, .7, .3, 1);
+  --fast: 140ms var(--ease);
+  --mid: 220ms var(--ease);
+
+  --nav-w: 232px;
+  --top-h: 62px;
+  --page-w: 1240px;
+
+  /* 正文用系统无衬线（中文在 Windows 上最稳），标题用衬线做「刊物感」 */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --font-display: Georgia, "Times New Roman", "Songti SC", "SimSun",
+    "Source Han Serif SC", serif;
+  --mono: "SF Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+/* 方向色：10 个低饱和的土色系，靠色相拉开区分，不靠鲜艳
+   （和 dictionary.js 里的 directions[].color 必须一一对应） */
+.d-agent { --dc: #1f1d1a; }
+.d-multimodal { --dc: #8c3f16; }
+.d-llm { --dc: #c0601f; }
+.d-infra { --dc: #a8802f; }
+.d-chip { --dc: #96574e; }
+.d-searchrec { --dc: #566b45; }
+.d-security { --dc: #3d5a5f; }
+.d-data { --dc: #877152; }
+.d-appdev { --dc: #6b5a66; }
+.d-tech { --dc: #6e6a62; }
